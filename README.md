@@ -10,7 +10,7 @@ Projeto acadêmico desenvolvido em Java puro para praticar Programação Orienta
 - Retirar uma quantia de uma moeda específica ou esvaziar o cofrinho.
 - Consultar os subtotais acumulados por tipo de moeda.
 - Calcular o total convertido para reais.
-- Exibir um extrato detalhado das moedas armazenadas.
+- Exibir o histórico de movimentações e o saldo atual por moeda, com o total convertido.
 - Encerrar o programa.
 
 ## Cotações

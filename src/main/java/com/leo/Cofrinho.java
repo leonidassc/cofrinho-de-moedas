@@ -1,6 +1,8 @@
 package com.leo;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 /*
   Classe responsável por gerenciar a coleção de moedas de forma encapsulada[cite: 1, 107].
@@ -9,6 +11,7 @@ import java.util.ArrayList;
 public class Cofrinho {
     // Atributo privado conforme exigido no diagrama UML do trabalho[cite: 1]
     private ArrayList<Moeda> listaMoedas;
+    private final List<String> historico = new ArrayList<>();
 
     public Cofrinho() {
         this.listaMoedas = new ArrayList<>();
@@ -17,7 +20,17 @@ public class Cofrinho {
     // Adiciona uma nova moeda à lista
     public void adicionar(Moeda m) {
         listaMoedas.add(m);
+        String nome = m.getClass().getSimpleName().replace("Dolar", "Dólar");
+        registrar(String.format(new Locale("pt", "BR"), "+ %.2f (%s)", m.getValor(), nome));
         System.out.println("Moeda adicionada com sucesso!");
+    }
+
+    public void registrar(String movimentacao) {
+        historico.add(movimentacao);
+    }
+
+    public List<String> getHistorico() {
+        return historico;
     }
 
     // Exibe os totais acumulados por tipo de moeda para a opção 3

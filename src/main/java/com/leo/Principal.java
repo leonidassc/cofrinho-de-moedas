@@ -30,16 +30,22 @@ public class Principal {
 
             switch (opcaoPrincipal) {
                 case 1: // ADICIONAR
-                    int tipoMoeda = 0;
-                    while (tipoMoeda < 1 || tipoMoeda > 3) {
-                        System.out.println("Selecione a moeda:");
+                    int tipoMoeda = -1;
+                    while (tipoMoeda < 0 || tipoMoeda > 3) {
+                        System.out.println("\n--- ADICIONAR MOEDA ---");
+                        System.out.println("0. Voltar ao menu");
                         System.out.println("1. Real");
                         System.out.println("2. Dólar");
                         System.out.println("3. Euro");
+                        System.out.print("Selecione a moeda: ");
                         tipoMoeda = teclado.nextInt();
-                        if (tipoMoeda < 1 || tipoMoeda > 3) {
+                        if (tipoMoeda < 0 || tipoMoeda > 3) {
                             System.out.println("Opção inválida! Tente novamente.");
                         }
+                    }
+
+                    if (tipoMoeda == 0) {
+                        break;
                     }
 
                     System.out.print("Digite o valor: ");
@@ -66,7 +72,9 @@ public class Principal {
                     break;
 
                 case 4: // CALCULAR TOTAL CONVERTIDO
-                    System.out.println("\nO valor total convertido para reais é: R$ " + String.format("%.2f", cofrinho.totalConvertido()));
+                    System.out.println("\n--- Conversão Total do Cofrinho ---");
+                    System.out.printf(java.util.Locale.forLanguageTag("pt-BR"),
+                            "Valor em Reais: R$ %.2f%n", cofrinho.totalConvertido());
                     break;
 
                 case 5: // EXTRATO / RESUMO

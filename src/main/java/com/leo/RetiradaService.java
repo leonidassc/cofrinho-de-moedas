@@ -2,6 +2,7 @@
 package com.leo;
 
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -15,57 +16,22 @@ public class RetiradaService {
         // Obtém a lista de moedas que estão armazenadas no cofrinho.
         ArrayList<Moeda> lista = cofrinho.getListaMoedas();
 
-        // Verifica se existe alguma moeda antes de iniciar a retirada.
-        if (lista.isEmpty()) {
-            System.out.println("O cofrinho está vazio, não há saldo para retirar.");
-            return;
-        }
-
-        // Variáveis que indicam quais tipos de moeda estão disponíveis.
-        boolean temReal = false;
-        boolean temDolar = false;
-        boolean temEuro = false;
-
-        // Percorre a lista para descobrir quais moedas estão armazenadas.
-        for (Moeda moeda : lista) {
-            if (moeda instanceof Real) {
-                temReal = true;
-            } else if (moeda instanceof Dolar) {
-                temDolar = true;
-            } else if (moeda instanceof Euro) {
-                temEuro = true;
-            }
-        }
-
         int opcao;
         boolean opcaoValida;
 
         // Exibe o menu novamente caso o usuário escolha uma opção inválida.
         do {
             System.out.println("\n--- RETIRADA DE DINHEIRO ---");
-            System.out.println("0. Valor total (Esvaziar cofrinho)");
+            System.out.println("0. Voltar ao menu");
+            System.out.println("1. Valor total (Esvaziar cofrinho)");
+            System.out.println("2. Real");
+            System.out.println("3. Dólar");
+            System.out.println("4. Euro");
 
-            // Mostra somente os tipos de moeda que existem no cofrinho.
-            if (temReal) {
-                System.out.println("1. Real");
-            }
-
-            if (temDolar) {
-                System.out.println("2. Dólar");
-            }
-
-            if (temEuro) {
-                System.out.println("3. Euro");
-            }
-
-            System.out.print("Deseja retirar o valor total ou escolher uma moeda? ");
+            System.out.print("Selecione uma opção: ");
             opcao = scanner.nextInt();
 
-            // Uma opção é válida se for zero ou corresponder a uma moeda disponível.
-            opcaoValida = opcao == 0
-                    || (opcao == 1 && temReal)
-                    || (opcao == 2 && temDolar)
-                    || (opcao == 3 && temEuro);
+            opcaoValida = opcao >= 0 && opcao <= 4;
 
             if (!opcaoValida) {
                 System.out.println("Opção inválida! Tente novamente.");
@@ -73,8 +39,17 @@ public class RetiradaService {
 
         } while (!opcaoValida);
 
-        // A opção zero remove todas as moedas do cofrinho.
         if (opcao == 0) {
+            return;
+        }
+
+        // A opção um remove todas as moedas do cofrinho.
+        if (opcao == 1) {
+            for (Moeda moeda : lista) {
+                String nome = moeda.getClass().getSimpleName().replace("Dolar", "Dólar");
+                cofrinho.registrar(String.format(new Locale("pt", "BR"),
+                        "- %.2f (%s)", moeda.getValor(), nome));
+            }
             lista.clear();
             System.out.println("Cofrinho totalmente esvaziado!");
             return;
@@ -84,10 +59,10 @@ public class RetiradaService {
         Class<? extends Moeda> classeAlvo;
         String nomeMoeda;
 
-        if (opcao == 1) {
+        if (opcao == 2) {
             classeAlvo = Real.class;
             nomeMoeda = "Real";
-        } else if (opcao == 2) {
+        } else if (opcao == 3) {
             classeAlvo = Dolar.class;
             nomeMoeda = "Dólar";
         } else {
@@ -174,6 +149,9 @@ public class RetiradaService {
                 restanteRetirar = 0;
             }
         }
+
+        cofrinho.registrar(String.format(new Locale("pt", "BR"),
+                "- %.2f (%s)", valorRetirar, nomeMoeda));
 
         // Informa que a retirada foi concluída.
         System.out.printf("Retirada de %.2f em %s realizada com sucesso!%n",
