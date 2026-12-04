@@ -1,30 +1,40 @@
-# Cofrinho de Moedas
+# 🐷 Cofrinho de Moedas
 
-Aplicação de console em Java para guardar moedas, consultar os valores por tipo e calcular o total convertido para reais. O projeto foi desenvolvido para praticar conceitos de Programação Orientada a Objetos.
+Aplicação de console em Java para guardar moedas, consultar os valores por tipo e calcular o total convertido para reais.
+
+Projeto acadêmico desenvolvido em Java puro para praticar Programação Orientada a Objetos.
 
 ## Funcionalidades
 
 - Adicionar reais, dólares e euros.
 - Retirar uma quantia de uma moeda específica ou esvaziar o cofrinho.
 - Consultar os subtotais acumulados por tipo de moeda.
-- Calcular o total em reais.
+- Calcular o total convertido para reais.
 - Exibir um extrato detalhado das moedas armazenadas.
+- Encerrar o programa.
 
-As conversões usam cotações fixas definidas no código: **US$ 1,00 = R$ 5,25** e **€ 1,00 = R$ 5,65**. Elas não são cotações em tempo real.
+## Cotações
+
+> ⚠️ **Os valores das moedas são fictícios.** Foram definidos no código apenas para fins didáticos e não representam cotações reais.
+
+| Moeda | Valor fictício em reais |
+|---|---|
+| US$ 1,00 | R$ 5,25 |
+| € 1,00 | R$ 5,65 |
 
 ## Exemplos
 
-O extrato detalhado é gerado pela classe `ExtratoService`:
-
-![Código do serviço de extrato](assets/exemplo-extrato.png)
-
-Exemplo do menu e da listagem de subtotais no console:
+Menu e subtotais por moeda:
 
 ![Menu e subtotais por moeda](assets/exemplo-listagem.png)
 
+Extrato detalhado:
+
+![Extrato detalhado](assets/exemplo-extrato.png)
+
 ## Como executar
 
-É necessário ter um JDK instalado. Na raiz do projeto, compile com o Gradle Wrapper:
+É necessário ter um JDK instalado. Na raiz do projeto, compile com o Gradle Wrapper (Windows / PowerShell):
 
 ```powershell
 .\gradlew.bat build
@@ -38,11 +48,15 @@ java -cp build\classes\java\main com.leo.Principal
 
 ## Estrutura principal
 
-- `Principal`: inicia a aplicação e controla o menu interativo.
-- `Cofrinho`: armazena e gerencia a coleção de moedas.
-- `Moeda`: classe abstrata base para os tipos de moeda.
-- `Real`, `Dolar` e `Euro`: implementam as informações e conversões de cada moeda.
-- `RetiradaService`: realiza retiradas parciais ou esvazia o cofrinho.
-- `ExtratoService`: apresenta o extrato detalhado.
+| Classe | Responsabilidade |
+|---|---|
+| `Principal` | Inicia a aplicação e controla o menu interativo |
+| `Cofrinho` | Armazena e gerencia a coleção de moedas |
+| `Moeda` | Classe abstrata base para os tipos de moeda |
+| `Real`, `Dolar`, `Euro` | Implementam as informações e conversões de cada moeda |
+| `RetiradaService` | Realiza retiradas parciais ou esvazia o cofrinho |
+| `ExtratoService` | Apresenta o extrato detalhado |
 
-O projeto usa herança e polimorfismo para tratar os diferentes tipos de moeda por meio da classe base `Moeda`.
+## Conceitos aplicados
+
+O projeto usa **herança** e **polimorfismo** para tratar os diferentes tipos de moeda por meio da classe abstrata `Moeda`.
