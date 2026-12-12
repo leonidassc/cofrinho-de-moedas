@@ -9,7 +9,7 @@ import java.util.Locale;
   Possui a lista privada e métodos públicos para manipular os dados[cite: 1].
 */
 public class Cofrinho {
-    // Atributo privado conforme exigido no diagrama UML do trabalho[cite: 1]
+    // Atributo privado (encapsulamento)
     private ArrayList<Moeda> listaMoedas;
     private final List<String> historico = new ArrayList<>();
 

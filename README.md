@@ -2,7 +2,7 @@
 
 Aplicação de console em Java para guardar moedas, consultar os valores por tipo e calcular o total convertido para reais.
 
-Projeto acadêmico desenvolvido em Java puro para praticar Programação Orientada a Objetos.
+Projeto de estudo desenvolvido em Java puro para praticar Programação Orientada a Objetos: classe abstrata, herança, encapsulamento e polimorfismo.
 
 ## Funcionalidades
 
