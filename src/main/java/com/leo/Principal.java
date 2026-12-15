@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 /*
   Classe principal que inicializa o sistema, corrige o UTF-8 do console
-  e controla o loop do menu interativo[cite: 1].
+  e controla o loop do menu interativo
 */
 public class Principal {
     public static void main(String[] args) {

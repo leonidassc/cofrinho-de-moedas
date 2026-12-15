@@ -1,7 +1,7 @@
 package com.leo;
 
 /*
-  Classe filha que representa a moeda Real, herdando características de Moeda[cite: 6].
+  Classe filha que representa a moeda Real, herdando características de Moeda
 */
 public class Real extends Moeda {
 
@@ -11,12 +11,12 @@ public class Real extends Moeda {
 
     @Override
     public void info() {
-        System.out.println("Moeda: Real | Valor: R$ " + String.format("%.2f", valor));
+        System.out.println("Moeda: Real | Valor: R$ " + String.format("%.2f", getValor()));
     }
 
     @Override
     public double converter() {
         // O Real vale 1 para 1 dele mesmo
-        return this.valor;
+        return this.getValor();
     }
 }

@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Locale;
 
 /*
-  Classe responsável por gerenciar a coleção de moedas de forma encapsulada[cite: 1, 107].
-  Possui a lista privada e métodos públicos para manipular os dados[cite: 1].
+  Classe responsável por gerenciar a coleção de moedas de forma encapsulada
+  Possui a lista privada e métodos públicos para manipular os dados
 */
 public class Cofrinho {
     // Atributo privado (encapsulamento)
@@ -59,11 +59,11 @@ public class Cofrinho {
         System.out.println("Euros: Subtotal: € " + String.format("%.2f", somaEuro));
     }
 
-    // Calcula o valor total acumulado no cofrinho convertido para Reais[cite: 1]
+    // Calcula o valor total acumulado no cofrinho convertido para Reais
     public double totalConvertido() {
         double total = 0;
         for (Moeda m : listaMoedas) {
-            total += m.converter(); // Polimorfismo aplicado aqui[cite: 25]
+            total += m.converter(); // Polimorfismo aplicado aqui
         }
         return total;
     }

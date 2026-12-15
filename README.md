@@ -32,19 +32,13 @@ Extrato detalhado:
 
 ![Extrato detalhado](assets/exemplo-extrato.png)
 
-## Como executar
+## Arquitetura
 
-É necessário ter um JDK instalado. Na raiz do projeto, compile com o Gradle Wrapper (Windows / PowerShell):
+<p align="center">
+  <img src="assets/diagrama-arquitetura.png" alt="Diagrama da arquitetura do Cofrinho de Moedas" width="750">
+</p>
 
-```powershell
-.\gradlew.bat build
-```
-
-Em seguida, execute a aplicação:
-
-```powershell
-java -cp build\classes\java\main com.leo.Principal
-```
+O menu (`Principal`) chama o `Cofrinho` diretamente para adicionar, listar e calcular o total convertido. A retirada e o extrato passam pelas classes de serviço, que também usam o `Cofrinho`. O `Cofrinho` guarda uma lista de `Moeda`, e `Real`, `Dolar` e `Euro` herdam dessa classe abstrata.
 
 ## Estrutura principal
 
@@ -59,4 +53,31 @@ java -cp build\classes\java\main com.leo.Principal
 
 ## Conceitos aplicados
 
-O projeto usa **herança** e **polimorfismo** para tratar os diferentes tipos de moeda por meio da classe abstrata `Moeda`.
+- **Abstração:** a classe `Moeda` define o comportamento comum e deixa `info()` e `converter()` para as classes filhas.
+- **Herança:** `Real`, `Dolar` e `Euro` estendem `Moeda`.
+- **Polimorfismo:** o `Cofrinho` guarda tudo como `Moeda` e chama `converter()` sem precisar saber qual é a moeda.
+- **Encapsulamento:** o valor da moeda é privado e acessado por getter e setter.
+
+## Como executar
+
+É necessário ter um JDK instalado (versão 25, usada no desenvolvimento). Na raiz do projeto, compile com o Gradle Wrapper.
+
+Windows (PowerShell):
+
+```powershell
+.\gradlew.bat build
+java -cp build\classes\java\main com.leo.Principal
+```
+
+Linux / macOS:
+
+```bash
+./gradlew build
+java -cp build/classes/java/main com.leo.Principal
+```
+
+## Limitações
+
+- Os dados ficam apenas em memória e são perdidos ao encerrar o programa.
+- Os valores usam `double`; em um sistema financeiro real o ideal seria `BigDecimal`.
+ 

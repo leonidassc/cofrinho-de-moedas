@@ -6,7 +6,7 @@ package com.leo;
 public abstract class Moeda {
 
     // Atributo que armazena o valor da moeda
-    double valor;
+    private double valor;
 
     // Construtor da classe mãe
     public Moeda(double valor) {

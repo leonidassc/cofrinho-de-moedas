@@ -1,7 +1,7 @@
 package com.leo;
 
 /*
-  Classe filha que representa a moeda Dólar, herdando características de Moeda[cite: 6].
+  Classe filha que representa a moeda Dólar, herdando características de Moeda
 */
 public class Dolar extends Moeda {
 
@@ -11,12 +11,12 @@ public class Dolar extends Moeda {
 
     @Override
     public void info() {
-        System.out.println("Moeda: Dólar | Valor: US$ " + String.format("%.2f", valor));
+        System.out.println("Moeda: Dólar | Valor: US$ " + String.format("%.2f", getValor()));
     }
 
     @Override
     public double converter() {
         // Converte o valor em Dólar para Real usando uma cotação fictícia
-        return this.valor * 5.25;
+        return this.getValor() * 5.25;
     }
 }
