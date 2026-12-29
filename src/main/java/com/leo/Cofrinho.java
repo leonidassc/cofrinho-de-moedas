@@ -45,11 +45,11 @@ public class Cofrinho {
         // Varre a lista somando os valores de cada tipo de moeda
         for (Moeda m : listaMoedas) {
             if (m instanceof Real) {
-                somaReal += m.valor;
+                somaReal += m.getValor();
             } else if (m instanceof Dolar) {
-                somaDolar += m.valor;
+                somaDolar += m.getValor();
             } else if (m instanceof Euro) {
-                somaEuro += m.valor;
+                somaEuro += m.getValor();
             }
         }
 
